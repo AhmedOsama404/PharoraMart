@@ -20,7 +20,9 @@ export const environment = {
   // Deploy with: docker compose -f docker-compose.libretranslate.yml up -d
   libreTranslateUrl: 'http://localhost:5000',
   // Resilience: hard per-attempt timeout (ms) and retry budget for idempotent GETs.
-  requestTimeoutMs: 10000,
+  // 20 s gives serverless PostgreSQL (Neon) headroom to wake from auto-suspend
+  // after idle periods without tripping the client circuit breaker.
+  requestTimeoutMs: 20000,
   getRetryAttempts: 2,
   // Ceiling for the background /health/live check. Deliberately its own knob:
   // the probe is the only unsolicited recovery signal, so it must not be
